@@ -13,7 +13,7 @@ export function FormField({ label, hint, id, name, required, wrapperClassName, c
         {label}
         {required ? <span aria-hidden="true"> *</span> : null}
       </Label>
-      <Input id={fieldId} name={name} required={required} className={cn("h-13 bg-white text-[17px] md:text-[17px]", className)} {...rest} />
+      <Input id={fieldId} name={name} required={required} className={cn("h-13 bg-field text-[17px] md:text-[17px]", className)} {...rest} />
       {hint ? <span className="text-sm text-muted-foreground">{hint}</span> : null}
     </div>
   );

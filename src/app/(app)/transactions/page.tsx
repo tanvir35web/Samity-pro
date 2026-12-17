@@ -55,11 +55,11 @@ export default async function TransactionsPage({ searchParams }: PageProps<"/tra
         <form action="/transactions" className="flex flex-wrap items-end gap-4">
           <div className="flex flex-[1_1_260px] flex-col gap-1.5">
             <label htmlFor="tq" className="text-base font-semibold">সদস্য বা লেনদেন আইডি</label>
-            <input id="tq" name="q" type="search" defaultValue={q} placeholder="নাম, সদস্য আইডি বা TX-…" className="h-13 rounded-[10px] border border-input bg-white px-3.5 text-[17px] outline-none focus:ring-[3px] focus:ring-ring/50" />
+            <input id="tq" name="q" type="search" defaultValue={q} placeholder="নাম, সদস্য আইডি বা TX-…" className="h-13 rounded-[10px] border border-input bg-field px-3.5 text-[17px] outline-none focus:ring-[3px] focus:ring-ring/50" />
           </div>
           <div className="flex flex-[1_1_200px] flex-col gap-1.5">
             <label htmlFor="tm" className="text-base font-semibold">মাস</label>
-            <NativeSelect id="tm" name="month" defaultValue={month} className="h-13 bg-white text-[17px]">
+            <NativeSelect id="tm" name="month" defaultValue={month} className="h-13 bg-field text-[17px]">
               <NativeSelectOption value="">মাস বেছে নিন</NativeSelectOption>
               {months.map((m) => (
                 <NativeSelectOption key={m} value={m}>
@@ -81,7 +81,7 @@ export default async function TransactionsPage({ searchParams }: PageProps<"/tra
               aria-current={!month && period === p.key ? "true" : undefined}
               className={cn(
                 "inline-flex h-11.5 items-center rounded-full border px-4.5 font-semibold",
-                !month && period === p.key ? "border-2 border-primary bg-savings-soft text-savings-ink" : "border-input bg-white",
+                !month && period === p.key ? "border-2 border-primary bg-savings-soft text-savings-ink" : "border-input bg-field",
               )}
             >
               {p.label}
@@ -147,7 +147,7 @@ export default async function TransactionsPage({ searchParams }: PageProps<"/tra
                       </span>
                       {r.status !== "completed" ? <span className="mt-1 block text-sm text-loan-ink">{r.status === "pending" ? "অপেক্ষায়" : "বাতিল"}</span> : null}
                     </td>
-                    <td className="px-1.5 py-3 text-[#3b4a41]">{r.collectorName}</td>
+                    <td className="px-1.5 py-3 text-ink-soft">{r.collectorName}</td>
                     <td className={cn("px-1.5 py-3 text-right font-bold", meta.className, "bg-transparent")}>{meta.sign}{taka(r.amount)}</td>
                   </tr>
                 );

@@ -31,9 +31,9 @@ type Person = {
 };
 
 const ROLE_STYLE: Record<Role, { chip: string; tint: string }> = {
-  owner: { chip: "bg-[#fbefc9] text-loan-ink", tint: "bg-brand-gold text-brand-deep" },
-  manager: { chip: "bg-info-soft text-info-ink", tint: "bg-[#cfddf3] text-brand-deep" },
-  field: { chip: "bg-savings-soft text-savings-ink", tint: "bg-[#cfe3d6] text-brand-deep" },
+  owner: { chip: "bg-loan-soft text-loan-ink", tint: "bg-brand-gold text-brand-deep" },
+  manager: { chip: "bg-info-soft text-info-ink", tint: "bg-tint-blue text-brand-ink" },
+  field: { chip: "bg-savings-soft text-savings-ink", tint: "bg-tint-green text-brand-ink" },
 };
 
 type Step = "form" | "confirm" | "done";
@@ -140,13 +140,13 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
                   </div>
                 </td>
                 <td className="px-1.5 py-3.5"><span className={cn("rounded-md px-3 py-1 text-sm font-semibold", ROLE_STYLE[p.role].chip)}>{ROLE_LABELS[p.role]}</span></td>
-                <td className="px-1.5 py-3.5 text-[#3b4a41]">{p.role === "owner" ? "সব কিছু" : `${bn(p.permissions.length)}টি পেজ ও কাজ`}</td>
+                <td className="px-1.5 py-3.5 text-ink-soft">{p.role === "owner" ? "সব কিছু" : `${bn(p.permissions.length)}টি পেজ ও কাজ`}</td>
                 <td className={cn("px-1.5 py-3.5 font-semibold", p.active ? "text-primary" : "text-out-ink")}>{p.active ? "সক্রিয়" : "বন্ধ"}</td>
                 <td className="px-1.5 py-3.5 text-right">
                   {p.role !== "owner" && p.id !== meId ? (
-                    <Button variant="outline" className="h-10.5 border-primary text-primary" onClick={() => openEdit(p)}>অনুমতি বদলান</Button>
+                    <Button variant="outline" className="h-10.5 border-primary text-primary dark:border-brand-ink/40 dark:text-brand-ink" onClick={() => openEdit(p)}>অনুমতি বদলান</Button>
                   ) : p.role === "owner" && p.id === meId ? (
-                    <Button asChild variant="outline" className="h-10.5 border-primary text-primary">
+                    <Button asChild variant="outline" className="h-10.5 border-primary text-primary dark:border-brand-ink/40 dark:text-brand-ink">
                       <Link href="/profile">নিজের তথ্য বদলান</Link>
                     </Button>
                   ) : null}
@@ -206,7 +206,7 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
                     onClick={() => { setRole(r); setPerms([...ROLE_DEFAULTS[r]]); }}
                     className={cn(
                       "h-13 rounded-xl border text-[17px] font-semibold",
-                      role === r ? "border-2 border-primary bg-savings-soft text-savings-ink" : "border-input bg-white",
+                      role === r ? "border-2 border-primary bg-savings-soft text-savings-ink" : "border-input bg-field",
                     )}
                   >
                     {ROLE_LABELS[r]}
@@ -257,9 +257,9 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
                   <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
                 ))}
               </dl>
-              <div className="flex flex-col gap-1.5 rounded-xl bg-[#f1f8f3] p-3.5">
+              <div className="flex flex-col gap-1.5 rounded-xl bg-savings-soft p-3.5">
                 <strong>দেখতে ও করতে পারবেন:</strong>
-                <span className="text-[#3b4a41]">{permLabels.length ? permLabels.join(", ") : "কিছুই না"}</span>
+                <span className="text-ink-soft">{permLabels.length ? permLabels.join(", ") : "কিছুই না"}</span>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <Button variant="outline" disabled={pending} className="h-13 text-[17px]" onClick={() => setStep("form")}>ফিরে যান</Button>

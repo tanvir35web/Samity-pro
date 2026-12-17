@@ -68,7 +68,7 @@ export function MemberPicker({
     return (
       <div className="flex flex-col gap-1.5">
         <span className="text-base font-semibold">{label}</span>
-        <div className="flex items-center gap-3.5 rounded-xl border border-[#cfe3d6] bg-[#f1f8f3] p-3.5">
+        <div className="flex items-center gap-3.5 rounded-xl border border-tint-green bg-savings-soft p-3.5">
           <PersonPhoto photoId={value.photoId} name={value.name} className="size-13 text-xl" />
           <div className="flex min-w-0 flex-1 flex-col leading-snug">
             <strong className="text-lg">{value.name}</strong>
@@ -79,7 +79,7 @@ export function MemberPicker({
           <button
             type="button"
             onClick={() => { onChange(null); setQ(""); }}
-            className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-white"
+            className="inline-flex size-11 items-center justify-center rounded-lg hover:bg-field"
             aria-label="অন্য সদস্য বেছে নিন"
           >
             <X className="size-5" />
@@ -92,7 +92,7 @@ export function MemberPicker({
   return (
     <div className="relative flex flex-col gap-1.5">
       <label htmlFor={id} className="text-base font-semibold">{label}</label>
-      <div className="flex h-13 items-center gap-2.5 rounded-[10px] border border-input bg-white px-3.5 focus-within:ring-[3px] focus-within:ring-ring/50">
+      <div className="flex h-13 items-center gap-2.5 rounded-[10px] border border-input bg-field px-3.5 focus-within:ring-[3px] focus-within:ring-ring/50">
         <Search className="size-5 text-muted-foreground" aria-hidden="true" />
         <input
           id={id}
@@ -107,7 +107,7 @@ export function MemberPicker({
       </div>
       {waiting ? (
         <div
-          className="absolute top-full z-20 mt-1 flex w-full items-center justify-center gap-2.5 rounded-xl border bg-white py-5 text-muted-foreground shadow-lg"
+          className="absolute top-full z-20 mt-1 flex w-full items-center justify-center gap-2.5 rounded-xl border bg-field py-5 text-muted-foreground shadow-lg"
           role="status"
           aria-busy="true"
         >
@@ -115,7 +115,7 @@ export function MemberPicker({
           খোঁজা হচ্ছে…
         </div>
       ) : shown.length > 0 ? (
-        <ul className="absolute top-full z-20 mt-1 w-full overflow-hidden rounded-xl border bg-white shadow-lg">
+        <ul className="absolute top-full z-20 mt-1 w-full overflow-hidden rounded-xl border bg-field shadow-lg">
           {shown.map((m) => (
             <li key={m.id}>
               <button
@@ -134,7 +134,7 @@ export function MemberPicker({
         </ul>
       ) : null}
       {searching && !waiting && shown.length === 0 ? (
-        <div role="status" className="absolute top-full z-20 mt-1 flex w-full items-center gap-3.5 rounded-xl border bg-white p-3.5 shadow-lg">
+        <div role="status" className="absolute top-full z-20 mt-1 flex w-full items-center gap-3.5 rounded-xl border bg-field p-3.5 shadow-lg">
           <span className="relative inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-loan-soft text-loan-ink">
             <UserSearch className="size-6" aria-hidden="true" />
             <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-brand-gold" aria-hidden="true" />

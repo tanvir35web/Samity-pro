@@ -64,7 +64,7 @@ export function LoanForm({ serviceChargePct }: { serviceChargePct: number }) {
       <MemberPicker label="সদস্য" value={member} onChange={setMember} />
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="principal" className="text-base font-semibold">কত টাকা ঋণ?</Label>
-        <Input id="principal" inputMode="numeric" value={principalText} onChange={(e) => setPrincipalText(e.target.value)} className="h-14 bg-white text-[22px] font-bold md:text-[22px]" />
+        <Input id="principal" inputMode="numeric" value={principalText} onChange={(e) => setPrincipalText(e.target.value)} className="h-14 bg-field text-[22px] font-bold md:text-[22px]" />
       </div>
       <ChoiceGroup<number>
         name="months"
@@ -130,7 +130,7 @@ export function LoanForm({ serviceChargePct }: { serviceChargePct: number }) {
           <DialogTitle className="text-center text-2xl">ঋণ দেওয়া হয়েছে</DialogTitle>
           <DialogDescription className="text-center text-[17px]">
             {done?.name} · {done?.text}
-            <span className="mt-1 block text-[15px]">ঋণ আইডি: <strong className="text-brand-deep">{done?.loanCode}</strong></span>
+            <span className="mt-1 block text-[15px]">ঋণ আইডি: <strong className="text-brand-ink">{done?.loanCode}</strong></span>
           </DialogDescription>
           <Button className="h-12 text-[17px]" onClick={() => setDone(null)}>ঠিক আছে</Button>
         </DialogContent>

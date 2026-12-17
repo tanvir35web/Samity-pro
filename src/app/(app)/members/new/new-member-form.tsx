@@ -85,7 +85,7 @@ export function NewMemberForm({ autoApproved, withNominee }: { autoApproved: boo
                 <FormField label="নমিনির নাম" name="nomineeName" required placeholder="নমিনির পুরো নাম" />
                 <div className="flex flex-col gap-1.5">
                   <Label htmlFor="nomineeRelation" className="text-base font-semibold">সম্পর্ক *</Label>
-                  <NativeSelect id="nomineeRelation" name="nomineeRelation" required className="h-13 bg-white text-[17px]">
+                  <NativeSelect id="nomineeRelation" name="nomineeRelation" required className="h-13 bg-field text-[17px]">
                     {["স্বামী", "স্ত্রী", "ছেলে", "মেয়ে", "বাবা", "মা", "ভাই", "বোন", "অন্যান্য"].map((r) => (
                       <NativeSelectOption key={r} value={r}>{r}</NativeSelectOption>
                     ))}
@@ -158,7 +158,7 @@ export function NewMemberForm({ autoApproved, withNominee }: { autoApproved: boo
           <DialogTitle className="text-center text-2xl">সদস্য যোগ হয়েছে</DialogTitle>
           <div className="mx-auto flex items-center gap-2.5 rounded-[10px] border-[1.5px] border-primary bg-savings-soft px-4 py-2">
             <span className="text-[15px] text-savings-ink">নতুন সদস্য আইডি</span>
-            <strong className="text-2xl tracking-wide text-brand-deep">{created?.code}</strong>
+            <strong className="text-2xl tracking-wide text-brand-ink">{created?.code}</strong>
           </div>
           <DialogDescription className="text-center text-base">
             এই আইডি দিয়ে যেকোনো জায়গা থেকে সদস্যকে খোঁজা যাবে।

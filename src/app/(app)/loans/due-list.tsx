@@ -83,7 +83,7 @@ export function DueList({ loans, openLoanId }: { loans: LoanProgress[]; openLoan
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="kisti-amount" className="text-base font-semibold">কত টাকা পেলেন?</Label>
-                <Input id="kisti-amount" inputMode="numeric" value={amountText} onChange={(e) => setAmountText(e.target.value)} className="h-16 bg-white text-[26px] font-bold md:text-[26px]" />
+                <Input id="kisti-amount" inputMode="numeric" value={amountText} onChange={(e) => setAmountText(e.target.value)} className="h-16 bg-field text-[26px] font-bold md:text-[26px]" />
               </div>
               <div className="flex justify-between text-[17px]">
                 <span className="text-muted-foreground">এই কিস্তির পর ঋণ বাকি</span>
@@ -109,7 +109,7 @@ export function DueList({ loans, openLoanId }: { loans: LoanProgress[]; openLoan
           <DialogTitle className="text-center text-2xl">{done?.closed ? "ঋণ পুরো শোধ হয়েছে" : "কিস্তি জমা হয়েছে"}</DialogTitle>
           <DialogDescription className="text-center text-[17px]">
             {done?.name} · {taka(done?.amount ?? 0)} · এখন বাকি {taka(done?.remaining ?? 0)}
-            <span className="mt-1 block text-[15px]">লেনদেন আইডি: <strong className="text-brand-deep">{done?.code}</strong></span>
+            <span className="mt-1 block text-[15px]">লেনদেন আইডি: <strong className="text-brand-ink">{done?.code}</strong></span>
           </DialogDescription>
           {done ? (
             <Button asChild className="h-14 text-lg font-bold">

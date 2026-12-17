@@ -47,7 +47,7 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
             </span>
           </div>
           <span className="inline-flex w-fit items-center gap-2 rounded-lg bg-savings-soft px-2.5 py-0.5 text-[15px] text-savings-ink">
-            সদস্য আইডি <strong className="text-lg text-brand-deep">{m.code}</strong>
+            সদস্য আইডি <strong className="text-lg text-brand-ink">{m.code}</strong>
           </span>
           <span className="text-[17px] text-muted-foreground">মোবাইল: {bnDigits(m.phone)}</span>
           <span className="text-[15px] text-muted-foreground">সদস্য হয়েছেন: {bnDate(m.joinedAt)}</span>
@@ -60,7 +60,7 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
           {active && loan && me.can("installments") ? (
             <Button asChild className="h-13 bg-loan px-5.5 text-[17px] hover:bg-loan/90"><Link href={`/loans?collect=${loan.id}`}>কিস্তি নিন</Link></Button>
           ) : null}
-          <Button asChild variant="outline" className="h-13 border-[1.5px] border-primary px-5 text-[17px] text-primary">
+          <Button asChild variant="outline" className="h-13 border-[1.5px] border-primary px-5 text-[17px] text-primary dark:border-brand-ink/40 dark:text-brand-ink">
             <Link href={`/members/${m.id}/card`}><IdCard aria-hidden="true" />সদস্য কার্ড</Link>
           </Button>
         </div>
@@ -80,7 +80,7 @@ export default async function MemberPage({ params }: PageProps<"/members/[id]">)
               <span>
                 {loan.frequency === "weekly" ? "প্রতি সপ্তাহে" : "প্রতি মাসে"} ৳{bn(loan.installmentAmount)} · {bn(loan.installmentCount)}টির মধ্যে {bn(loan.paidCount)}টি কিস্তি শোধ
               </span>
-              <Progress value={(loan.paidAmount / loan.totalPayable) * 100} className="mt-1 h-2.5 bg-[#f3dcae] [&>div]:bg-loan" aria-label="ঋণ পরিশোধের অগ্রগতি" />
+              <Progress value={(loan.paidAmount / loan.totalPayable) * 100} className="mt-1 h-2.5 bg-loan-line [&>div]:bg-loan" aria-label="ঋণ পরিশোধের অগ্রগতি" />
               {loan.overdueCount > 0 ? <span className="font-semibold text-out-ink">{bn(loan.overdueCount)}টি কিস্তি বাকি পড়েছে</span> : null}
             </>
           ) : (

@@ -22,10 +22,10 @@ export function PendingWithdrawals({ rows }: { rows: Row[] }) {
   const [pending, start] = useTransition();
 
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-[#f0ddae] bg-loan-soft/60 p-5.5">
+    <section className="flex flex-col gap-3 rounded-2xl border border-loan-line bg-loan-soft/60 p-5.5">
       <h2 className="text-[21px] font-bold text-loan-ink">উত্তোলন অনুমোদনের অপেক্ষায়</h2>
       {rows.map((r) => (
-        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-white p-3.5">
+        <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-xl bg-field p-3.5">
           <div className="flex flex-[1_1_240px] flex-col leading-snug">
             <strong className="text-[17px]">{r.memberName} · {taka(r.amount)}</strong>
             <span className="text-sm text-muted-foreground">

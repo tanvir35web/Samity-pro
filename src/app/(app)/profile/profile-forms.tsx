@@ -19,7 +19,7 @@ const PIN_PROPS = {
 
 export function EditButton({ onClick, label }: { onClick: () => void; label: string }) {
   return (
-    <Button variant="outline" className="h-10 gap-1.5 border-primary bg-white text-primary" onClick={onClick} aria-label={label}>
+    <Button variant="outline" className="h-10 gap-1.5 border-primary bg-field text-primary dark:border-brand-ink/40 dark:bg-field dark:text-brand-ink dark:hover:bg-muted" onClick={onClick} aria-label={label}>
       <Pencil className="size-4" aria-hidden="true" />
       সম্পাদনা
     </Button>

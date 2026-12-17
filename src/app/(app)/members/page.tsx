@@ -15,7 +15,7 @@ export const metadata = { title: "সদস্য তালিকা" };
 const FILTERS: { key: MemberFilter; label: string; tone?: string }[] = [
   { key: "all", label: "সবাই" },
   { key: "loan", label: "ঋণ আছে" },
-  { key: "overdue", label: "কিস্তি বাকি", tone: "border-[#f0ddae] bg-loan-soft text-loan-ink" },
+  { key: "overdue", label: "কিস্তি বাকি", tone: "border-loan-line bg-loan-soft text-loan-ink" },
   { key: "pending", label: "অনুমোদনের অপেক্ষায়" },
 ];
 
@@ -53,7 +53,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
       />
 
       <div className="flex flex-wrap items-center gap-3">
-        <form action="/members" role="search" className="flex h-13 min-w-[260px] flex-[1_1_320px] items-center gap-2.5 rounded-[10px] border border-input bg-white pr-1.5 pl-3.5">
+        <form action="/members" role="search" className="flex h-13 min-w-[260px] flex-[1_1_320px] items-center gap-2.5 rounded-[10px] border border-input bg-field pr-1.5 pl-3.5">
           <Search className="size-5 text-muted-foreground" aria-hidden="true" />
           {filter !== "all" ? <input type="hidden" name="filter" value={filter} /> : null}
           <input
@@ -77,7 +77,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
               aria-current={filter === f.key ? "true" : undefined}
               className={cn(
                 "inline-flex h-12 items-center rounded-[10px] border px-4.5 text-base",
-                filter === f.key ? "border-brand-deep bg-brand-deep font-semibold text-white" : (f.tone ?? "border-input bg-white"),
+                filter === f.key ? "border-brand-deep bg-brand-deep font-semibold text-white" : (f.tone ?? "border-input bg-field"),
               )}
             >
               {f.label}
@@ -154,7 +154,7 @@ export default async function MembersPage({ searchParams }: PageProps<"/members"
                     {m.loanRemaining ? taka(m.loanRemaining) : "নেই"}
                   </td>
                   <td className="px-1.5 py-3.5 text-right">
-                    <Button asChild variant="outline" className="h-10 border-primary text-primary">
+                    <Button asChild variant="outline" className="h-10 border-primary text-primary dark:border-brand-ink/40 dark:text-brand-ink">
                       <Link href={`/members/${m.id}`}>দেখুন</Link>
                     </Button>
                   </td>

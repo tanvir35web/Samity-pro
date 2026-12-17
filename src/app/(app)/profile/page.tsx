@@ -48,10 +48,10 @@ export default async function ProfilePage() {
               photoId={row.photoId}
               name={row.name}
               className="relative z-10 -mt-12 size-24 border-4 border-card text-3xl shadow-md"
-              tint={isOwner ? "bg-brand-gold text-brand-deep" : "bg-[#cfe3d6] text-brand-deep"}
+              tint={isOwner ? "bg-brand-gold text-brand-deep" : "bg-tint-green text-brand-ink"}
             />
             <strong className="mt-1.5 text-2xl">{row.name}</strong>
-            <span className={isOwner ? "rounded-md bg-[#fbefc9] px-3 py-0.5 text-sm font-semibold text-loan-ink" : "rounded-md bg-savings-soft px-3 py-0.5 text-sm font-semibold text-savings-ink"}>
+            <span className={isOwner ? "rounded-md bg-loan-soft px-3 py-0.5 text-sm font-semibold text-loan-ink" : "rounded-md bg-savings-soft px-3 py-0.5 text-sm font-semibold text-savings-ink"}>
               {ROLE_LABELS[row.role]}
             </span>
             <dl className="mt-3 w-full text-left text-[16px]">
@@ -81,7 +81,7 @@ export default async function ProfilePage() {
           </div>
           <div className="flex items-center gap-4 rounded-xl bg-muted p-4">
             <SamityLogo logoId={samity.logoId} name={samity.name} className="size-16" />
-            <strong className="text-xl text-brand-deep">{samity.name}</strong>
+            <strong className="text-xl text-brand-ink">{samity.name}</strong>
           </div>
           <dl className="flex flex-col gap-3 text-[16px]">
             <div className="flex items-start gap-3">

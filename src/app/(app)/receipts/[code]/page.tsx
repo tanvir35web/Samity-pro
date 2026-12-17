@@ -49,18 +49,18 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[code
       </div>
 
       <section className="flex flex-wrap items-start gap-6">
-        <div className="flex flex-[0_1_460px] justify-center rounded-2xl bg-[#e9ece8] p-7 print:bg-transparent print:p-0">
-          <article className="print-area flex w-[400px] flex-col gap-3.5 rounded-md bg-white px-6.5 pt-6.5 pb-5.5 shadow-md print:w-[80mm] print:px-0 print:shadow-none">
+        <div className="flex flex-[0_1_460px] justify-center rounded-2xl bg-desk p-7 print:bg-transparent print:p-0">
+          <article className="paper print-area flex w-[400px] flex-col gap-3.5 rounded-md bg-white px-6.5 pt-6.5 pb-5.5 shadow-md print:w-[80mm] print:px-0 print:shadow-none">
             <header className="flex flex-col items-center gap-1 text-center">
               <SamityLogo logoId={samity.logoId} name={samity.name} className="size-11" />
-              <strong className="text-xl text-brand-deep">{samity.name}</strong>
+              <strong className="text-xl text-brand-ink">{samity.name}</strong>
               <span className="text-[13px] text-muted-foreground">{samity.address} · {samity.phone}</span>
               <span className={cn("mt-1.5 rounded-full px-3.5 py-1 text-[15px] font-bold", k.chip)}>{k.title}</span>
             </header>
-            <div className="border-t-[1.5px] border-dashed border-[#b9c7bc]" />
+            <div className="border-t-[1.5px] border-dashed border-line-strong" />
             <div className="flex flex-col items-center gap-0.5 rounded-lg bg-muted p-2">
               <span className="text-[13px] text-muted-foreground">লেনদেন আইডি</span>
-              <strong className="text-[22px] tracking-wide text-brand-deep">{tx.code}</strong>
+              <strong className="text-[22px] tracking-wide text-brand-ink">{tx.code}</strong>
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-[15px]">
               <Line label="তারিখ ও সময়" value={`${bnDate(tx.createdAt)}, ${bnTime(tx.createdAt)}`} />
@@ -74,7 +74,7 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[code
             <div className={cn("flex flex-col items-center gap-0.5 rounded-lg border-[1.5px] p-3", k.border)}>
               <span className="text-sm text-muted-foreground">টাকার পরিমাণ</span>
               <strong className={cn("text-[32px] leading-tight", k.ink)}>{taka(tx.amount)}</strong>
-              <span className="text-sm text-[#3b4a41]">কথায়: {takaInWords(tx.amount)}</span>
+              <span className="text-sm text-ink-soft">কথায়: {takaInWords(tx.amount)}</span>
             </div>
             {tx.status !== "completed" ? (
               <p className="rounded-md bg-loan-soft p-2 text-center font-semibold text-loan-ink">
@@ -98,11 +98,11 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[code
               {["সদস্যের স্বাক্ষর", "কর্মীর স্বাক্ষর"].map((s) => (
                 <div key={s} className="flex flex-1 flex-col items-center gap-1">
                   <div className="h-px w-full bg-foreground" />
-                  <span className="text-[13px] text-[#3b4a41]">{s}</span>
+                  <span className="text-[13px] text-ink-soft">{s}</span>
                 </div>
               ))}
             </div>
-            <div className="border-t-[1.5px] border-dashed border-[#b9c7bc]" />
+            <div className="border-t-[1.5px] border-dashed border-line-strong" />
             <p className="text-center text-[13px] text-muted-foreground">রসিদটি যত্ন করে রাখুন। যেকোনো প্রশ্নে লেনদেন আইডি দিয়ে অফিসে যাচাই করা যাবে।</p>
           </article>
         </div>
@@ -110,7 +110,7 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[code
         <div className="no-print flex flex-[1_1_300px] flex-col gap-3.5">
           <div className="flex flex-col gap-2.5 rounded-2xl border bg-card p-5">
             <h2 className="text-xl font-bold">রসিদ যাচাই করবেন যেভাবে</h2>
-            <ol className="list-decimal space-y-1.5 pl-5.5 text-[#3b4a41]">
+            <ol className="list-decimal space-y-1.5 pl-5.5 text-ink-soft">
               <li>উপরের খোঁজার ঘরে রসিদের লেনদেন আইডি লিখুন।</li>
               <li>লেনদেনটি খুলে তারিখ, সদস্য আর টাকা রসিদের সাথে মিলিয়ে নিন।</li>
               <li>মিলে গেলে রসিদ সঠিক।</li>

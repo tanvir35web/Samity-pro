@@ -28,7 +28,7 @@ export function ChoiceGroup<T extends string | number>({
           <label
             key={String(o.value)}
             className={cn(
-              "flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-input bg-white px-3 text-center text-[17px] font-semibold transition-colors",
+              "flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-input bg-field px-3 text-center text-[17px] font-semibold transition-colors",
               tone === "green"
                 ? "has-checked:border-2 has-checked:border-primary has-checked:bg-savings-soft has-checked:text-savings-ink"
                 : "has-checked:border-2 has-checked:border-destructive has-checked:bg-out-soft has-checked:text-out-ink",

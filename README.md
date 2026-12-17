@@ -53,6 +53,40 @@ Sign in with the owner's mobile number and password (`OWNER_PIN`), then open **à
 
 After creating the owner, remove `OWNER_PIN` from `.env.local`.
 
+### Running everything with Docker (database, app and database UI)
+
+Needs only Docker Desktop. One command starts four containers:
+
+| Service | What it is | Address |
+| --- | --- | --- |
+| `db` | PostgreSQL 17; data kept in a Docker volume | `localhost:5432` (this computer only) |
+| `migrate` | Creates or updates the tables, then stops | |
+| `app` | The app (production build) | http://localhost:3000 |
+| `adminer` | Database UI in the browser, like phpMyAdmin | http://localhost:8080 |
+
+```bash
+cp .env.docker.example .env      # then fill in POSTGRES_PASSWORD, AUTH_SECRET and OWNER_*
+docker compose up -d --build     # first build takes a few minutes
+docker compose run --rm migrate npm run db:owner   # once, on a new database
+```
+
+Then remove `OWNER_PIN` from `.env`. Every port listens on this computer only (127.0.0.1).
+
+Adminer sign-in: System **PostgreSQL**, Server **db**, and `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB` from `.env`. Adminer can change and delete data: use it to look, and make changes through the app.
+
+Everyday commands:
+
+```bash
+docker compose up -d --build     # start, or rebuild after code changes
+docker compose stop              # stop everything (data is kept)
+docker compose logs -f app       # app log
+docker compose run --rm migrate npx tsx scripts/seed-members.ts   # 10 sample members (testing only)
+```
+
+`docker compose down` removes the containers but keeps the data volume. `docker compose down -v` **deletes the database**.
+
+You can still develop with `npm run dev` while the `db` container runs: point `DATABASE_URL` in `.env.local` at `localhost:5432` with the same user and password, and stop the `app` container first (`docker compose stop app`) so port 3000 is free.
+
 ### Trying it with sample data
 
 On an empty database (owner only), this adds five sample staff, ten members, three running loans and two months of transactions. The sample staff passwords are random 8-digit numbers, printed once in the terminal.
@@ -74,6 +108,10 @@ Do not run this against real data. The script refuses if any members already exi
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:owner` | Create the owner account (once) |
 | `npm run db:demo` | Add sample data to an empty database |
+
+## Database design
+
+Tables, columns, relationships, indexes and the rules kept in code: see [DATABASE_DESIGN.md](DATABASE_DESIGN.md).
 
 ## Project layout
 

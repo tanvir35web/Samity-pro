@@ -19,6 +19,8 @@ import { SamityLogo } from "@/components/brand";
 import { PersonPhoto } from "@/components/person-photo";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { logout } from "@/app/actions/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
+import type { Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const NAV = {
@@ -39,7 +41,7 @@ function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function NavLinks({ items, onNavigate }: { items: NavKey[]; onNavigate?: () => void }) {
+function NavLinks({ items, onNavigate, theme }: { items: NavKey[]; onNavigate?: () => void; theme: Theme }) {
   const pathname = usePathname();
   return (
     <nav className="flex min-h-0 flex-1 flex-col" aria-label="প্রধান মেনু">
@@ -69,6 +71,7 @@ function NavLinks({ items, onNavigate }: { items: NavKey[]; onNavigate?: () => v
         })}
       </div>
       <div className="mx-3 mt-3 mb-1.5 h-px shrink-0 bg-sidebar-border" />
+      <ThemeToggle initial={theme} />
       <form action={logout}>
         <button
           type="submit"
@@ -86,11 +89,13 @@ export function AppShell({
   me,
   nav,
   samity,
+  theme,
   children,
 }: {
   me: { name: string; roleLabel: string; photoId: string | null; isOwner: boolean };
   nav: NavKey[];
   samity: { name: string; logoId: string | null };
+  theme: Theme;
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -107,7 +112,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-svh flex-col" style={{ "--header-h": `${headerHeight}px` } as React.CSSProperties}>
-      <header ref={header} className="no-print z-30 flex flex-wrap items-center justify-between gap-4 border-b bg-white px-4 py-3.5 md:sticky md:top-0 md:px-7">
+      <header ref={header} className="no-print z-30 flex flex-wrap items-center justify-between gap-4 border-b bg-card px-4 py-3.5 md:sticky md:top-0 md:px-7">
         <div className="flex items-center gap-3">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -120,19 +125,19 @@ export function AppShell({
                 <SheetTitle>মেনু</SheetTitle>
               </SheetHeader>
               <div className="flex h-full flex-col pt-10">
-                <NavLinks items={nav} onNavigate={() => setOpen(false)} />
+                <NavLinks items={nav} onNavigate={() => setOpen(false)} theme={theme} />
               </div>
             </SheetContent>
           </Sheet>
           <Link href="/" className="flex items-center gap-3.5">
             <SamityLogo logoId={samity.logoId} name={samity.name} className="size-12 md:size-13" />
             <span className="flex flex-col leading-tight">
-              <strong className="text-xl text-brand-deep md:text-[23px]">{samity.name}</strong>
+              <strong className="text-xl text-brand-ink md:text-[23px]">{samity.name}</strong>
               <span className="text-sm text-muted-foreground">সমিতি ব্যবস্থাপনা সফটওয়্যার</span>
             </span>
           </Link>
         </div>
-        <form action="/search" role="search" className="order-3 flex h-12 w-full items-center gap-2.5 rounded-[10px] border border-[#dce2da] bg-background pr-1.5 pl-3.5 md:order-none md:w-auto md:max-w-[520px] md:flex-1">
+        <form action="/search" role="search" className="order-3 flex h-12 w-full items-center gap-2.5 rounded-[10px] border border-border bg-background pr-1.5 pl-3.5 md:order-none md:w-auto md:max-w-[520px] md:flex-1">
           <Search className="size-5 text-muted-foreground" aria-hidden="true" />
           <input
             type="search"
@@ -157,7 +162,7 @@ export function AppShell({
           <PersonPhoto
             photoId={me.photoId}
             name={me.name}
-            tint={me.isOwner ? "bg-brand-gold text-brand-deep" : "bg-[#cfe3d6] text-brand-deep"}
+            tint={me.isOwner ? "bg-brand-gold text-brand-deep" : "bg-tint-green text-brand-ink"}
           />
           <span className="hidden flex-col leading-tight sm:flex">
             <strong className="text-base">{me.name}</strong>
@@ -167,7 +172,7 @@ export function AppShell({
       </header>
       <div className="flex flex-1 gap-5 p-3 md:p-5">
         <aside className="no-print sticky top-[calc(var(--header-h)+1.25rem)] hidden h-[calc(100svh-var(--header-h)-2.5rem)] w-60 shrink-0 flex-col self-start rounded-2xl bg-sidebar px-3 py-4.5 md:flex">
-          <NavLinks items={nav} />
+          <NavLinks items={nav} theme={theme} />
         </aside>
         <main className="flex min-w-0 flex-1 flex-col gap-5 md:py-2 md:pr-2">{children}</main>
       </div>

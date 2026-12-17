@@ -93,7 +93,7 @@ export function SavingsForm({ initialMember, canApprove }: { initialMember: Pick
           value={amountText}
           onChange={(e) => setAmountText(e.target.value)}
           placeholder="০"
-          className="h-16 bg-white text-[26px] font-bold md:text-[26px]"
+          className="h-16 bg-field text-[26px] font-bold md:text-[26px]"
         />
       </div>
       {problem && member ? <p className="text-[15px] font-semibold text-out-ink">{problem}</p> : null}
@@ -112,7 +112,7 @@ export function SavingsForm({ initialMember, canApprove }: { initialMember: Pick
             <AlertDialogTitle className="text-2xl">{out ? "উত্তোলন নিশ্চিত করুন" : "জমা নিশ্চিত করুন"}</AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div className="flex flex-col gap-3 text-[17px] text-foreground">
-                <div className="rounded-xl bg-[#f1f8f3] p-3.5">
+                <div className="rounded-xl bg-savings-soft p-3.5">
                   <strong className="block text-lg">{member?.name}</strong>
                   <span className="text-[15px] text-muted-foreground">{member?.code} · এখন মোট জমা {taka(member?.savings ?? 0)}</span>
                 </div>
@@ -144,7 +144,7 @@ export function SavingsForm({ initialMember, canApprove }: { initialMember: Pick
           </DialogTitle>
           <DialogDescription className="text-center text-[17px]">
             {done?.name} · {taka(done?.amount ?? 0)}
-            <span className="mt-1 block text-[15px]">লেনদেন আইডি: <strong className="text-brand-deep">{done?.code}</strong></span>
+            <span className="mt-1 block text-[15px]">লেনদেন আইডি: <strong className="text-brand-ink">{done?.code}</strong></span>
           </DialogDescription>
           {done && !done.pending ? (
             <Button asChild className="h-14 text-lg font-bold">

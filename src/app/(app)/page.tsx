@@ -53,7 +53,7 @@ export default async function DashboardPage() {
         actions={
           <>
             {me.can("savings") ? (
-              <Button asChild variant="outline" className="h-12 border-primary px-5 text-base text-primary">
+              <Button asChild variant="outline" className="h-12 border-primary px-5 text-base text-primary dark:border-brand-ink/40 dark:text-brand-ink">
                 <Link href="/savings">+ জমা নিন</Link>
               </Button>
             ) : null}
@@ -141,7 +141,7 @@ export default async function DashboardPage() {
               description="জমা, কিস্তি বা উত্তোলন হলে সর্বশেষগুলো এখানে দেখা যাবে।"
               action={
                 me.can("savings") ? (
-                  <Button asChild variant="outline" className="h-11 border-primary px-5 text-base text-primary">
+                  <Button asChild variant="outline" className="h-11 border-primary px-5 text-base text-primary dark:border-brand-ink/40 dark:text-brand-ink">
                     <Link href="/savings">+ জমা নিন</Link>
                   </Button>
                 ) : null

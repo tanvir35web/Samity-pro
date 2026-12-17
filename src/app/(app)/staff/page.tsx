@@ -51,7 +51,7 @@ export default async function StaffPage() {
                       {(ROLE_DEFAULTS[r] as string[]).includes(p.key) ? (
                         <span className="font-bold text-primary">✓</span>
                       ) : (
-                        <span className="text-[#9aa59e]">—</span>
+                        <span className="text-muted-foreground">—</span>
                       )}
                     </td>
                   ))}

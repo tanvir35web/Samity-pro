@@ -36,7 +36,7 @@ export function PhotoPicker({
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className="flex size-36 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-[#b9c7bc] bg-muted text-sm text-muted-foreground"
+        className="flex size-36 items-center justify-center overflow-hidden rounded-full border-2 border-dashed border-line-strong bg-muted text-sm text-muted-foreground"
         aria-label={`${label} বেছে নিন`}
       >
         {preview ? (
@@ -46,7 +46,7 @@ export function PhotoPicker({
           label
         )}
       </button>
-      <Button type="button" variant="outline" className="h-11 border-primary text-primary" onClick={() => input.current?.click()}>
+      <Button type="button" variant="outline" className="h-11 border-primary text-primary dark:border-brand-ink/40 dark:text-brand-ink" onClick={() => input.current?.click()}>
         <Camera aria-hidden="true" />
         {buttonLabel}
       </Button>

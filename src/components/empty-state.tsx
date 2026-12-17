@@ -4,9 +4,9 @@ import { cn } from "@/lib/utils";
 type Tone = "green" | "amber" | "blue" | "red";
 
 const TONES: Record<Tone, { soft: string; ring: string; badge: string; bar: string; ink: string }> = {
-  green: { soft: "bg-savings-soft", ring: "border-primary/25", badge: "bg-primary", bar: "bg-[#cfe3d6]", ink: "text-savings-ink" },
-  amber: { soft: "bg-loan-soft", ring: "border-loan/25", badge: "bg-loan", bar: "bg-[#f3dcae]", ink: "text-loan-ink" },
-  blue: { soft: "bg-info-soft", ring: "border-[#2d5da8]/25", badge: "bg-[#2d5da8]", bar: "bg-[#cfddf3]", ink: "text-info-ink" },
+  green: { soft: "bg-savings-soft", ring: "border-primary/25", badge: "bg-primary", bar: "bg-tint-green", ink: "text-savings-ink" },
+  amber: { soft: "bg-loan-soft", ring: "border-loan/25", badge: "bg-loan", bar: "bg-loan-line", ink: "text-loan-ink" },
+  blue: { soft: "bg-info-soft", ring: "border-[#2d5da8]/25", badge: "bg-[#2d5da8]", bar: "bg-tint-blue", ink: "text-info-ink" },
   red: { soft: "bg-out-soft", ring: "border-destructive/25", badge: "bg-destructive", bar: "bg-[#f6cfcb]", ink: "text-out-ink" },
 };
 
@@ -29,7 +29,7 @@ function Illustration({ icon: Icon, tone, compact }: { icon: LucideIcon; tone: T
         {/* Back card */}
         <div
           className={cn(
-            "absolute top-1/2 left-1/2 flex -translate-x-[62%] -translate-y-[55%] -rotate-8 flex-col rounded-lg border bg-white shadow-sm",
+            "absolute top-1/2 left-1/2 flex -translate-x-[62%] -translate-y-[55%] -rotate-8 flex-col rounded-lg border bg-field shadow-sm",
             compact ? "w-16 gap-1 p-1.5" : "w-22 gap-1.5 p-2",
           )}
         >
@@ -40,7 +40,7 @@ function Illustration({ icon: Icon, tone, compact }: { icon: LucideIcon; tone: T
         {/* Front card */}
         <div
           className={cn(
-            "absolute top-1/2 left-1/2 flex -translate-x-[38%] -translate-y-[40%] rotate-6 flex-col rounded-lg border bg-white shadow-md",
+            "absolute top-1/2 left-1/2 flex -translate-x-[38%] -translate-y-[40%] rotate-6 flex-col rounded-lg border bg-field shadow-md",
             compact ? "w-18 gap-1 p-1.5" : "w-25 gap-1.5 p-2",
           )}
         >
@@ -57,7 +57,7 @@ function Illustration({ icon: Icon, tone, compact }: { icon: LucideIcon; tone: T
         {/* Badge */}
         <span
           className={cn(
-            "absolute right-[14%] bottom-[6%] inline-flex items-center justify-center rounded-full text-white shadow-lg ring-white",
+            "absolute right-[14%] bottom-[6%] inline-flex items-center justify-center rounded-full text-white shadow-lg ring-card",
             t.badge,
             compact ? "size-8 ring-2" : "size-11 ring-[3px]",
           )}

@@ -8,9 +8,18 @@
  * Gram Bangla Samity Pro theme.
  * Deep green brand, warm amber for loans and instalments,
  * muted red for withdrawals, blue for member counts.
+ *
+ * Light colours are on :root. Dark mode (.dark on <html>, set from the "theme"
+ * cookie) overrides them below. Member cards and receipts are paper: anything
+ * inside .paper keeps the light colours, on screen and in print.
  */
 :root {
   --radius: 0.75rem;
+}
+
+:root,
+.paper {
+  color-scheme: light;
 
   --background: #f4f6f3;
   --foreground: #15231b;
@@ -46,6 +55,21 @@
   --info-soft: #e8effa;
   --info-ink: #1d3b6e;
 
+  /* Inputs and other fields that sit on cards */
+  --field: #ffffff;
+  /* Secondary body text */
+  --ink-soft: #3b4a41;
+  /* Brand green used as a text colour */
+  --brand-ink: #123d28;
+  /* Pale green and blue tints (avatar placeholders, chips) */
+  --tint-green: #cfe3d6;
+  --tint-blue: #cfddf3;
+  /* Stronger lines: dashed photo slots, receipt dividers */
+  --line-strong: #b9c7bc;
+  --loan-line: #f0ddae;
+  /* Backdrop behind the card and receipt previews */
+  --desk: #e9ece8;
+
   --sidebar: #123d28;
   --sidebar-foreground: #d5e8dc;
   --sidebar-primary: #ffffff;
@@ -53,6 +77,65 @@
   --sidebar-accent: #1c5a3b;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #2a6146;
+  --sidebar-ring: #e9b949;
+}
+
+.paper {
+  color: var(--foreground);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0c1712;
+  --foreground: #e4eee8;
+  --card: #13221a;
+  --card-foreground: #e4eee8;
+  --popover: #13221a;
+  --popover-foreground: #e4eee8;
+
+  --primary: #2f8f5e;
+  --primary-foreground: #ffffff;
+  --secondary: #1b3326;
+  --secondary-foreground: #bfe3cd;
+  --muted: #1a2c22;
+  --muted-foreground: #9db3a5;
+  --accent: #1b3326;
+  --accent-foreground: #bfe3cd;
+  --destructive: #e5534b;
+  --border: #24392d;
+  --input: #34503f;
+  --ring: #4fb381;
+
+  --brand-deep: #123d28;
+  --brand-deep-hover: #1c5a3b;
+  --brand-gold: #e9b949;
+  --loan: #e0a03a;
+  --loan-soft: #3a2a0c;
+  --loan-ink: #f5d28f;
+  --savings-soft: #163324;
+  --savings-ink: #a8e0bf;
+  --out-soft: #3a1714;
+  --out-ink: #f4a9a3;
+  --info-soft: #172640;
+  --info-ink: #b4cbf2;
+
+  --field: #0f1c15;
+  --ink-soft: #b8c9bf;
+  --brand-ink: #cfe8d9;
+  --tint-green: #1f4030;
+  --tint-blue: #1f3150;
+  --line-strong: #3a5446;
+  --loan-line: #5a4415;
+  --desk: #08110d;
+
+  --sidebar: #0f2a1c;
+  --sidebar-foreground: #d5e8dc;
+  --sidebar-primary: #e4eee8;
+  --sidebar-primary-foreground: #0f2a1c;
+  --sidebar-accent: #1c4a33;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #24513a;
   --sidebar-ring: #e9b949;
 }
 
@@ -94,6 +177,14 @@
   --color-out-ink: var(--out-ink);
   --color-info-soft: var(--info-soft);
   --color-info-ink: var(--info-ink);
+  --color-field: var(--field);
+  --color-ink-soft: var(--ink-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-tint-green: var(--tint-green);
+  --color-tint-blue: var(--tint-blue);
+  --color-line-strong: var(--line-strong);
+  --color-loan-line: var(--loan-line);
+  --color-desk: var(--desk);
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);

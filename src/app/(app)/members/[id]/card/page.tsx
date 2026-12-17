@@ -30,18 +30,18 @@ export default async function MemberCardPage({ params }: PageProps<"/members/[id
         <PageHeader title="সদস্য কার্ড" subtitle="কার্ডের দুই পাশ প্রিন্ট করে সদস্যকে দিন" actions={<PrintButton />} />
       </div>
 
-      <section className="print-area flex flex-wrap justify-center gap-8 rounded-2xl bg-[#e9ece8] px-6 py-9 print:bg-transparent print:p-0">
+      <section className="print-area flex flex-wrap justify-center gap-8 rounded-2xl bg-desk px-6 py-9 print:bg-transparent print:p-0">
         {/* Front: 85.6 × 54 mm, shown at 500 × 316 px on screen */}
         <div className="flex flex-col items-center gap-2">
           <span className="no-print text-[15px] font-semibold text-muted-foreground">সামনের দিক</span>
-          <article className="flex h-[316px] w-[500px] flex-col overflow-hidden rounded-[18px] bg-white shadow-md print:h-[54mm] print:w-[85.6mm] print:rounded-[3mm] print:border print:text-[7pt] print:shadow-none">
+          <article className="paper flex h-[316px] w-[500px] flex-col overflow-hidden rounded-[18px] bg-white shadow-md print:h-[54mm] print:w-[85.6mm] print:rounded-[3mm] print:border print:text-[7pt] print:shadow-none">
             <header className="flex items-center gap-3 bg-brand-deep px-5 py-3.5 text-white print:px-[3mm] print:py-[2mm]">
               <SamityLogo logoId={samity.logoId} name={samity.name} tone="light" className="size-10 print:size-[7mm]" />
               <div className="flex flex-1 flex-col leading-tight">
                 <strong className="text-[19px] print:text-[9pt]">{samity.name}</strong>
                 <span className="text-[13px] text-[#cfe3d6] print:text-[6pt]">{samity.address}</span>
               </div>
-              <span className="rounded-full bg-brand-gold px-3 py-1 text-sm font-bold text-brand-deep print:text-[6.5pt]">সদস্য কার্ড</span>
+              <span className="rounded-full bg-brand-gold px-3 py-1 text-sm font-bold text-brand-ink print:text-[6.5pt]">সদস্য কার্ড</span>
             </header>
             <div className="flex flex-1 gap-5 px-5 py-4.5 print:gap-[3mm] print:p-[3mm]">
               <PersonPhoto photoId={m.photoId} name={m.name} className="h-[136px] w-28 rounded-[10px] text-4xl print:h-[24mm] print:w-[19mm]" />
@@ -49,7 +49,7 @@ export default async function MemberCardPage({ params }: PageProps<"/members/[id
                 <strong className="text-2xl leading-tight print:text-[11pt]">{m.name}</strong>
                 <div className="flex w-fit items-center gap-2 rounded-lg border-[1.5px] border-primary bg-savings-soft px-3 py-1">
                   <span className="text-[13px] text-savings-ink print:text-[6pt]">সদস্য আইডি</span>
-                  <strong className="text-xl tracking-wide text-brand-deep print:text-[10pt]">{m.code}</strong>
+                  <strong className="text-xl tracking-wide text-brand-ink print:text-[10pt]">{m.code}</strong>
                 </div>
                 <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm print:text-[6.5pt]">
                   <dt className="text-muted-foreground">বাবার নাম</dt><dd className="font-semibold">{m.fatherName}</dd>
@@ -64,7 +64,7 @@ export default async function MemberCardPage({ params }: PageProps<"/members/[id
 
         <div className="flex flex-col items-center gap-2">
           <span className="no-print text-[15px] font-semibold text-muted-foreground">পেছনের দিক</span>
-          <article className="flex h-[316px] w-[500px] flex-col overflow-hidden rounded-[18px] bg-white shadow-md print:h-[54mm] print:w-[85.6mm] print:rounded-[3mm] print:border print:text-[6.5pt] print:shadow-none">
+          <article className="paper flex h-[316px] w-[500px] flex-col overflow-hidden rounded-[18px] bg-white shadow-md print:h-[54mm] print:w-[85.6mm] print:rounded-[3mm] print:border print:text-[6.5pt] print:shadow-none">
             <div className="h-2.5 bg-brand-deep" />
             <div className="flex flex-1 flex-col gap-3 px-5.5 py-4.5 print:gap-[1.5mm] print:p-[3mm]">
               <div className={cn("grid gap-3 print:gap-[2mm]", showNominee ? "grid-cols-2" : "grid-cols-1")}>
@@ -81,7 +81,7 @@ export default async function MemberCardPage({ params }: PageProps<"/members/[id
                   <span className="text-[13px] print:text-[6pt]">মাঠকর্মী: {m.fieldWorkerName || "—"}</span>
                 </div>
               </div>
-              <ul className="list-disc space-y-0.5 pl-5 text-sm text-[#3b4a41] print:text-[6pt]">
+              <ul className="list-disc space-y-0.5 pl-5 text-sm text-ink-soft print:text-[6pt]">
                 <li>প্রতিবার টাকা জমা বা কিস্তি দেওয়ার সময় কার্ডটি সাথে আনুন।</li>
                 <li>প্রতিটি লেনদেনের রসিদ বুঝে নিন ও যত্ন করে রাখুন।</li>
                 <li>কার্ড হারালে সাথে সাথে অফিসে জানান।</li>
@@ -93,7 +93,7 @@ export default async function MemberCardPage({ params }: PageProps<"/members/[id
                 </div>
                 <div className="flex w-40 flex-col items-center gap-1 print:w-[25mm]">
                   <div className="h-px w-full bg-foreground" />
-                  <span className="text-[13px] text-[#3b4a41] print:text-[5.5pt]">ম্যানেজারের স্বাক্ষর</span>
+                  <span className="text-[13px] text-ink-soft print:text-[5.5pt]">ম্যানেজারের স্বাক্ষর</span>
                 </div>
               </div>
             </div>

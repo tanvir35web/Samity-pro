@@ -5,8 +5,10 @@ import "@fontsource/baloo-da-2/600.css";
 import "@fontsource/baloo-da-2/700.css";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { connection } from "next/server";
 import { getSamitySettings } from "@/lib/samity-settings";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 
 /** The site's public address, for link previews. Set APP_URL in .env.local when the site goes live. */
 async function siteUrl(): Promise<string> {
@@ -19,6 +21,8 @@ async function siteUrl(): Promise<string> {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
+  // The samity name and logo come from the database, so read them per request, never at build time.
+  await connection();
   const { name, logoId } = await getSamitySettings();
   const description = `${name}: সদস্য, সঞ্চয়, ঋণ ও কিস্তির হিসাব রাখার সমিতি ব্যবস্থাপনা সফটওয়্যার।`;
   // The logo id in the URL makes link-preview sites fetch the picture again after the logo changes.
@@ -55,12 +59,14 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // Light or dark, from the cookie the side-menu toggle sets.
+  const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
   return (
-    <html lang="bn">
+    <html lang="bn" className={theme === "dark" ? "dark" : undefined} style={{ colorScheme: theme }}>
       <body>
         {children}
-        <Toaster position="top-center" richColors />
+        <Toaster position="top-center" richColors theme={theme} />
       </body>
     </html>
   );
