@@ -158,10 +158,13 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
       </div>
 
       <Dialog open={open} onOpenChange={(o) => !pending && setOpen(o)}>
-        <DialogContent className="max-h-[92svh] max-w-[680px] gap-4.5 overflow-y-auto sm:max-w-[680px]">
+        <DialogContent className="flex max-h-[92svh] max-w-[680px] flex-col gap-0 overflow-hidden p-0 sm:max-w-[680px]">
           {/* The form stays mounted (hidden) during confirm so its values survive going back. */}
-          <form ref={form} className={cn("flex flex-col gap-4.5", step !== "form" && "hidden")} onSubmit={(e) => { e.preventDefault(); toConfirm(); }}>
-            <DialogTitle className="text-2xl">{editing ? "অনুমতি বদলান" : "নতুন কর্মী খুলুন"}</DialogTitle>
+          <form ref={form} className={cn("flex min-h-0 flex-1 flex-col", step !== "form" && "hidden")} onSubmit={(e) => { e.preventDefault(); toConfirm(); }}>
+            <div className="shrink-0 border-b px-6 pt-6 pr-12 pb-4">
+              <DialogTitle className="text-2xl">{editing ? "অনুমতি বদলান" : "নতুন কর্মী খুলুন"}</DialogTitle>
+            </div>
+            <div className="flex min-h-0 flex-1 flex-col gap-4.5 overflow-y-auto overscroll-contain px-6 py-5">
             <div key={editing?.id ?? "new"} className="flex flex-col gap-4.5">
               <div className="flex flex-wrap items-start gap-5">
                 <PhotoPicker name="photo" label="কর্মীর ছবি" initialUrl={editing?.photoId ? `/api/files/${editing.photoId}` : null} />
@@ -242,16 +245,20 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
             ) : (
               <input type="hidden" name="active" value="on" />
             )}
+            </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid shrink-0 grid-cols-2 gap-2.5 border-t px-6 py-4">
               <Button type="button" variant="outline" className="h-13 text-[17px]" onClick={() => setOpen(false)}>বাতিল</Button>
               <Button type="submit" className="h-13 text-[17px] font-bold">পরের ধাপ</Button>
             </div>
           </form>
 
           {step === "confirm" ? (
-            <div className="flex flex-col gap-4.5">
-              <DialogTitle className="text-2xl">{editing ? "অনুমতি বদলানো নিশ্চিত করুন" : "নতুন কর্মী খোলা নিশ্চিত করুন"}</DialogTitle>
+            <div className="flex min-h-0 flex-1 flex-col">
+              <div className="shrink-0 border-b px-6 pt-6 pr-12 pb-4">
+                <DialogTitle className="text-2xl">{editing ? "অনুমতি বদলানো নিশ্চিত করুন" : "নতুন কর্মী খোলা নিশ্চিত করুন"}</DialogTitle>
+              </div>
+              <div className="flex min-h-0 flex-1 flex-col gap-4.5 overflow-y-auto overscroll-contain px-6 py-5">
               <dl className="flex flex-col gap-2 text-[17px]">
                 {Object.entries(summary).map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
@@ -261,7 +268,8 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
                 <strong>দেখতে ও করতে পারবেন:</strong>
                 <span className="text-ink-soft">{permLabels.length ? permLabels.join(", ") : "কিছুই না"}</span>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              </div>
+              <div className="grid shrink-0 grid-cols-2 gap-2.5 border-t px-6 py-4">
                 <Button variant="outline" disabled={pending} className="h-13 text-[17px]" onClick={() => setStep("form")}>ফিরে যান</Button>
                 <Button disabled={pending} className="h-13 text-[17px] font-bold" onClick={save}>
                   {pending ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
@@ -272,7 +280,7 @@ export function StaffManager({ meId, people, header }: { meId: string; people: P
           ) : null}
 
           {step === "done" ? (
-            <div className="flex flex-col gap-4 text-center">
+            <div className="flex flex-col gap-4 overflow-y-auto p-6 text-center">
               <SuccessIcon />
               <DialogTitle className="text-2xl">{editing ? "অনুমতি বদলানো হয়েছে" : "নতুন কর্মী খোলা হয়েছে"}</DialogTitle>
               <DialogDescription className="text-[17px]">{doneText}</DialogDescription>
