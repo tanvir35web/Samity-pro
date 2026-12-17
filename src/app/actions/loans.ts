@@ -7,7 +7,7 @@ import { db } from "@/db";
 import { loans, members, transactions } from "@/db/schema";
 import { nextLoanCode, nextTxCode } from "@/lib/ids";
 import { addDays, addMonths, dhakaDateString } from "@/lib/dates";
-import { computeLoan, LOAN_MONTH_OPTIONS } from "@/lib/loan-calc";
+import { computeLoan, installmentsCovered, LOAN_MONTH_OPTIONS } from "@/lib/loan-calc";
 import { serviceChargePct } from "@/lib/settings";
 import { ActionError, assertStaff, runAction } from "@/lib/session";
 import { amountSchema, firstError } from "@/lib/validation";
@@ -90,8 +90,8 @@ export async function collectInstallment(input: { loanId: number; amount: number
       await tx.execute(sql`select id from ${loans} where id = ${loanId} for update`);
       const [loan] = await tx.select().from(loans).where(eq(loans.id, loanId));
       if (!loan || loan.status !== "active") throw new ActionError("ঋণটি চালু নেই।");
-      const [{ paid, count }] = await tx
-        .select({ paid: sql<number>`coalesce(sum(${transactions.amount}), 0)::int`, count: sql<number>`count(*)::int` })
+      const [{ paid }] = await tx
+        .select({ paid: sql<number>`coalesce(sum(${transactions.amount}), 0)::int` })
         .from(transactions)
         .where(and(eq(transactions.loanId, loanId), eq(transactions.type, "installment"), eq(transactions.status, "completed")));
       const remaining = loan.totalPayable - paid;
@@ -104,7 +104,9 @@ export async function collectInstallment(input: { loanId: number; amount: number
         type: "installment",
         amount,
         loanId,
-        installmentNo: count + 1,
+        // The instalment this payment starts on, from the amount paid so far, not the
+        // number of earlier payments (a partial payment does not finish an instalment).
+        installmentNo: installmentsCovered(loan, paid) + 1,
         collectedById: me.id,
       });
       const closed = amount === remaining;

@@ -111,7 +111,7 @@ export function SavingsForm({ initialMember, canApprove }: { initialMember: Pick
           <AlertDialogHeader>
             <AlertDialogTitle className="text-2xl">{out ? "উত্তোলন নিশ্চিত করুন" : "জমা নিশ্চিত করুন"}</AlertDialogTitle>
             <AlertDialogDescription asChild>
-              <div className="flex flex-col gap-3 text-[17px] text-foreground">
+              <div className="flex w-full flex-col gap-3 text-[17px] text-foreground">
                 <div className="rounded-xl bg-savings-soft p-3.5">
                   <strong className="block text-lg">{member?.name}</strong>
                   <span className="text-[15px] text-muted-foreground">{member?.code} · এখন মোট জমা {taka(member?.savings ?? 0)}</span>

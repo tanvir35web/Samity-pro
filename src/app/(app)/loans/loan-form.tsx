@@ -2,11 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Loader2 } from "lucide-react";
+import { HandCoins, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { giveLoan } from "@/app/actions/loans";
 import { ChoiceGroup } from "@/components/choice-group";
 import { MemberPicker, type PickedMember } from "@/components/member-picker";
+import { PersonPhoto } from "@/components/person-photo";
 import { SuccessIcon } from "@/components/success-icon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,6 +38,8 @@ export function LoanForm({ serviceChargePct }: { serviceChargePct: number }) {
   const principal = Number(toAsciiDigits(principalText).replace(/[^\d]/g, "")) || 0;
   const calc = computeLoan(principal, serviceChargePct, months, frequency);
   const freqLabel = frequency === "weekly" ? "প্রতি সপ্তাহে" : "প্রতি মাসে";
+  // Instalments are rounded up, so the last one takes only what is left.
+  const lastAmount = calc.totalPayable - calc.installmentAmount * (calc.installmentCount - 1);
   const today = new Date();
   const firstDue = new Date(today);
   if (frequency === "weekly") firstDue.setDate(firstDue.getDate() + 7);
@@ -97,20 +100,44 @@ export function LoanForm({ serviceChargePct }: { serviceChargePct: number }) {
           <AlertDialogHeader>
             <AlertDialogTitle className="text-2xl">ঋণ দেওয়া নিশ্চিত করুন</AlertDialogTitle>
             <AlertDialogDescription asChild>
-              <div className="flex flex-col gap-3 text-[17px] text-foreground">
-                <dl className="flex flex-col gap-2">
-                  {[
-                    ["সদস্য", `${member?.name ?? ""} (${member?.code ?? ""})`],
-                    ["ঋণের টাকা", taka(principal)],
-                    ["মেয়াদ", `${bn(months)} মাস`],
-                    ["কিস্তি", `${freqLabel} ৳${bn(calc.installmentAmount)} × ${bn(calc.installmentCount)}টি`],
-                    ["মোট ফেরত", taka(calc.totalPayable)],
-                    ["প্রথম কিস্তি", bnDate(firstDue)],
-                  ].map(([k, v]) => (
-                    <div key={k} className="flex justify-between gap-3"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-semibold">{v}</dd></div>
-                  ))}
+              <div className="flex w-full flex-col gap-3.5 text-[17px] text-foreground">
+                <div className="flex items-center gap-3 rounded-xl bg-loan-soft p-3.5 text-loan-ink">
+                  <PersonPhoto photoId={member?.photoId} name={member?.name ?? ""} className="size-11" tint="bg-card text-loan-ink" />
+                  <div className="flex min-w-0 flex-col leading-snug">
+                    <strong className="truncate text-lg">{member?.name}</strong>
+                    <span className="text-[15px] opacity-80">{member?.code} · মোট জমা {taka(member?.savings ?? 0)}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-baseline justify-between gap-3 px-1">
+                  <span className="text-muted-foreground">ঋণের টাকা</span>
+                  <strong className="text-[30px] leading-tight">{taka(principal)}</strong>
+                </div>
+
+                <dl className="divide-y rounded-xl border">
+                  <Row label="মেয়াদ" value={`${bn(months)} মাস · ${freqLabel}`} />
+                  <Row
+                    label="কিস্তি"
+                    value={
+                      lastAmount !== calc.installmentAmount ? (
+                        <>
+                          ৳{bn(calc.installmentAmount)} × {bn(calc.installmentCount - 1)}টি
+                          <span className="block text-sm font-normal text-muted-foreground">শেষ কিস্তি ৳{bn(lastAmount)}</span>
+                        </>
+                      ) : (
+                        `৳${bn(calc.installmentAmount)} × ${bn(calc.installmentCount)}টি`
+                      )
+                    }
+                  />
+                  <Row label={`সার্ভিস চার্জ (${bn(serviceChargePct)}%)`} value={taka(calc.totalPayable - principal)} />
+                  <Row label="মোট ফেরত" value={<span className="text-[19px] font-bold">{taka(calc.totalPayable)}</span>} />
+                  <Row label="প্রথম কিস্তি" value={bnDate(firstDue)} />
                 </dl>
-                <p className="rounded-lg bg-loan-soft p-3 text-[15px] text-loan-ink">নিশ্চিত করার আগে সদস্যকে টাকা বুঝিয়ে দিন।</p>
+
+                <p className="flex items-start gap-2 rounded-lg border border-loan-line px-3 py-2.5 text-[15px] text-loan-ink">
+                  <HandCoins className="mt-0.5 size-4.5 shrink-0" aria-hidden="true" />
+                  নিশ্চিত করার আগে সদস্যকে টাকা বুঝিয়ে দিন।
+                </p>
               </div>
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -135,6 +162,15 @@ export function LoanForm({ serviceChargePct }: { serviceChargePct: number }) {
           <Button className="h-12 text-[17px]" onClick={() => setDone(null)}>ঠিক আছে</Button>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function Row({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex items-start justify-between gap-3 px-3.5 py-2.5">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="text-right font-semibold">{value}</dd>
     </div>
   );
 }

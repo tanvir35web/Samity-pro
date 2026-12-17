@@ -68,7 +68,18 @@ export default async function ReceiptPage({ params }: PageProps<"/receipts/[code
               <Line label="সদস্য আইডি" value={member.code} />
               <Line label="মোবাইল" value={bnDigits(member.phone)} />
               {loan ? <Line label="ঋণ আইডি" value={loan.code} /> : null}
-              {tx.installmentNo && loan ? <Line label="কিস্তি নম্বর" value={`${bn(tx.installmentNo)} নং (${bn(loan.installmentCount)}টির মধ্যে)`} /> : null}
+              {tx.installmentNo && loan ? (
+                <Line
+                  label="কিস্তি নম্বর"
+                  value={
+                    loan.coveredAfter > tx.installmentNo
+                      ? `${bn(tx.installmentNo)}–${bn(loan.coveredAfter)} নং (${bn(loan.installmentCount)}টির মধ্যে)`
+                      : loan.coveredAfter === tx.installmentNo
+                        ? `${bn(tx.installmentNo)} নং (${bn(loan.installmentCount)}টির মধ্যে)`
+                        : `${bn(tx.installmentNo)} নং, আংশিক (${bn(loan.installmentCount)}টির মধ্যে)`
+                  }
+                />
+              ) : null}
               {!loan ? <Line label="লেনদেনের ধরন" value={k.label} /> : null}
             </dl>
             <div className={cn("flex flex-col items-center gap-0.5 rounded-lg border-[1.5px] p-3", k.border)}>

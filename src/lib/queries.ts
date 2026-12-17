@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { loans, members, staff, transactions } from "@/db/schema";
 import { dhakaDateString, dhakaStart, addDays, monthStart, installmentDueDate } from "./dates";
 import { toAsciiDigits } from "./format";
+import { installmentsCovered, nextInstallment } from "./loan-calc";
 
 /* ---------- Shared SQL fragments ---------- */
 
@@ -47,11 +48,13 @@ export type LoanProgress = {
   firstDueDate: string;
   createdAt: Date;
   paidAmount: number;
+  /** Instalments fully covered by the amount paid (not the number of payments). */
   paidCount: number;
   remaining: number;
+  /** The instalment now being paid; after a partial payment, the same one again. */
   nextNo: number;
   nextDueDate: string | null;
-  /** Amount for the next instalment (the last one may be smaller). */
+  /** Still owed on the next instalment: the rest of it after a partial payment; the last one may be smaller. */
   nextAmount: number;
   /** Instalments that were due before today and are unpaid. */
   overdueCount: number;
@@ -62,7 +65,6 @@ export async function getActiveLoans(memberId?: number): Promise<LoanProgress[]>
     .select({
       loanId: transactions.loanId,
       amount: sql<number>`sum(${transactions.amount})::int`.as("amount"),
-      count: sql<number>`count(*)::int`.as("count"),
     })
     .from(transactions)
     .where(and(eq(transactions.type, "installment"), eq(transactions.status, "completed")))
@@ -75,7 +77,6 @@ export async function getActiveLoans(memberId?: number): Promise<LoanProgress[]>
       memberName: members.name,
       memberCode: members.code,
       paidAmount: sql<number>`coalesce(${paid.amount}, 0)::int`,
-      paidCount: sql<number>`coalesce(${paid.count}, 0)::int`,
     })
     .from(loans)
     .innerJoin(members, eq(members.id, loans.memberId))
@@ -84,15 +85,15 @@ export async function getActiveLoans(memberId?: number): Promise<LoanProgress[]>
     .orderBy(asc(loans.firstDueDate));
 
   const today = dhakaDateString();
-  return rows.map(({ loan, memberName, memberCode, paidAmount, paidCount }) => {
+  return rows.map(({ loan, memberName, memberCode, paidAmount }) => {
     const remaining = Math.max(0, loan.totalPayable - paidAmount);
-    const nextNo = paidCount + 1;
-    const hasNext = remaining > 0 && nextNo <= loan.installmentCount + 1;
-    const nextDueDate = hasNext
-      ? installmentDueDate(loan.firstDueDate, loan.frequency, Math.min(nextNo, loan.installmentCount))
-      : null;
+    const paidCount = installmentsCovered(loan, paidAmount);
+    const next = nextInstallment(loan, paidAmount);
+    const nextNo = next?.no ?? loan.installmentCount;
+    const nextDueDate = next ? installmentDueDate(loan.firstDueDate, loan.frequency, next.no) : null;
+    // A partly paid instalment still counts as unpaid until it is covered in full.
     let overdueCount = 0;
-    for (let n = nextNo; n <= loan.installmentCount; n++) {
+    for (let n = paidCount + 1; n <= loan.installmentCount; n++) {
       if (installmentDueDate(loan.firstDueDate, loan.frequency, n) < today) overdueCount++;
       else break;
     }
@@ -114,7 +115,7 @@ export async function getActiveLoans(memberId?: number): Promise<LoanProgress[]>
       remaining,
       nextNo,
       nextDueDate,
-      nextAmount: Math.min(loan.installmentAmount, remaining),
+      nextAmount: next?.amount ?? 0,
       overdueCount,
     };
   });
@@ -385,27 +386,28 @@ export async function getReceipt(code: string) {
     installmentCount: number;
     paidAfter: number;
     remainingAfter: number;
+    /** Instalments fully covered once this transaction was saved. */
+    coveredAfter: number;
     nextDueDate: string | null;
     nextAmount: number;
   } = null;
   if (tx.loanId) {
     const [l] = await db.select().from(loans).where(eq(loans.id, tx.loanId));
-    const [{ paid, count }] = await db
-      .select({
-        paid: sql<number>`coalesce(sum(${transactions.amount}), 0)::int`,
-        count: sql<number>`count(*)::int`,
-      })
+    const [{ paid }] = await db
+      .select({ paid: sql<number>`coalesce(sum(${transactions.amount}), 0)::int` })
       .from(transactions)
       .where(and(upTo, eq(transactions.loanId, l.id), eq(transactions.type, "installment"), eq(transactions.status, "completed")));
     const remainingAfter = Math.max(0, l.totalPayable - paid);
+    const next = nextInstallment(l, paid);
     loan = {
       code: l.code,
       totalPayable: l.totalPayable,
       installmentCount: l.installmentCount,
       paidAfter: paid,
       remainingAfter,
-      nextDueDate: remainingAfter > 0 ? installmentDueDate(l.firstDueDate, l.frequency, Math.min(count + 1, l.installmentCount)) : null,
-      nextAmount: Math.min(l.installmentAmount, remainingAfter),
+      coveredAfter: installmentsCovered(l, paid),
+      nextDueDate: next ? installmentDueDate(l.firstDueDate, l.frequency, next.no) : null,
+      nextAmount: next?.amount ?? 0,
     };
   }
   return { ...row, savingsAfter, loan };
