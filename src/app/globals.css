@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Gram Bangla Samity Pro theme.
+ * Deep green brand, warm amber for loans and instalments,
+ * muted red for withdrawals, blue for member counts.
+ */
+:root {
+  --radius: 0.75rem;
+
+  --background: #f4f6f3;
+  --foreground: #15231b;
+  --card: #ffffff;
+  --card-foreground: #15231b;
+  --popover: #ffffff;
+  --popover-foreground: #15231b;
+
+  --primary: #1f6b45;
+  --primary-foreground: #ffffff;
+  --secondary: #e3f1e8;
+  --secondary-foreground: #134a2f;
+  --muted: #edf1ec;
+  --muted-foreground: #56665c;
+  --accent: #e3f1e8;
+  --accent-foreground: #134a2f;
+  --destructive: #b3261e;
+  --border: #e1e6df;
+  --input: #cbd3c9;
+  --ring: #1f6b45;
+
+  /* Brand extras */
+  --brand-deep: #123d28;
+  --brand-deep-hover: #1c5a3b;
+  --brand-gold: #e9b949;
+  --loan: #b36a00;
+  --loan-soft: #fcefd6;
+  --loan-ink: #5e3b00;
+  --savings-soft: #e3f1e8;
+  --savings-ink: #134a2f;
+  --out-soft: #fdecea;
+  --out-ink: #8c1d16;
+  --info-soft: #e8effa;
+  --info-ink: #1d3b6e;
+
+  --sidebar: #123d28;
+  --sidebar-foreground: #d5e8dc;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #123d28;
+  --sidebar-accent: #1c5a3b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a6146;
+  --sidebar-ring: #e9b949;
+}
+
+@theme inline {
+  --font-sans: "Baloo Da 2", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-deep-hover: var(--brand-deep-hover);
+  --color-brand-gold: var(--brand-gold);
+  --color-loan: var(--loan);
+  --color-loan-soft: var(--loan-soft);
+  --color-loan-ink: var(--loan-ink);
+  --color-savings-soft: var(--savings-soft);
+  --color-savings-ink: var(--savings-ink);
+  --color-out-soft: var(--out-soft);
+  --color-out-ink: var(--out-ink);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 16px;
+  }
+
+  /*
+   * Tailwind v4 resets buttons to the default arrow cursor.
+   * Everything that can be clicked shows the hand pointer instead.
+   */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  select:not(:disabled),
+  summary,
+  label:has(input[type="checkbox"], input[type="radio"], [role="checkbox"], [role="radio"], [role="switch"]) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Gentle bobbing for empty-state illustrations. */
+@keyframes empty-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@utility animate-empty-float {
+  animation: empty-float 4s ease-in-out infinite;
+}
+
+/* Printing: only the printable area is shown. */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body {
+    background: #ffffff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+  }
+}
+
+/* Thin scrollbar for the side menu when its links do not fit the window. */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
